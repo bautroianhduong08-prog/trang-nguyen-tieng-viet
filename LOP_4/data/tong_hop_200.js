@@ -174,9 +174,9 @@ window.TNTV_DATA.stages.push(...[
           }
         ],
         "answer": [
-          "D"
+          "C"
         ],
-        "explain": "Đáp án D được chọn theo tài liệu (lưu ý: các danh từ chỉ đơn vị trong đoạn thơ là \"cơn\", \"con\", \"rặng\")."
+        "explain": "Các danh từ chỉ đơn vị trong đoạn thơ là \"cơn\", \"con\", \"rặng\" (lưu ý: tài liệu gốc in nhầm đáp án D, \"nắng\" và \"mưa\" là danh từ chỉ hiện tượng tự nhiên)."
       },
       {
         "id": "l4-th-q7",
@@ -975,9 +975,9 @@ window.TNTV_DATA.stages.push(...[
           }
         ],
         "answer": [
-          "D"
+          "B"
         ],
-        "explain": "Đáp án D được chọn theo tài liệu (lưu ý: \"mưa bão, bầu trời\" ở B đều là danh từ, còn \"dũng cảm\" là tính từ)."
+        "explain": "\"Mưa bão, bầu trời\" đều là danh từ (lưu ý: tài liệu gốc in nhầm đáp án D, \"dũng cảm\" là tính từ)."
       },
       {
         "id": "l4-th-q29",
@@ -2718,7 +2718,7 @@ window.TNTV_DATA.stages.push(...[
         "num": 92,
         "type": "fill_blank",
         "prompt": "Chọn từ trong ngoặc điền vào chỗ trống sau để hoàn đoạn văn sau:",
-        "subprompt": "(nhỏ, xanh thẳm, cao, dài, gập ghềnh)",
+        "subprompt": "*(nhỏ, xanh thẳm, cao, dài, gập ghềnh)*",
         "template": "Con suối {0} chảy ra tới biển, hoà mình vào khối nước {1} muôn trùng, chớ nên quên nguồn nước {2} trên núi {3} mà từ đó đã bắt đầu, chớ nên quên con đường {4}, {5}, {6} sỏi đá mình đã đi qua",
         "blanks": [
           {
@@ -6416,7 +6416,7 @@ window.TNTV_DATA.stages.push(...[
         "type": "mcq",
         "prompt": "Đặt câu cho bộ phận in đậm dưới đây:",
         "subprompt": "(Bộ phận in đậm: Buổi trưa)",
-        "passage": "Buổi trưa, trời nắng chang chang, kiến đến nhà cô giáo hoạ mi học bài.",
+        "passage": "**Buổi trưa**, trời nắng chang chang, kiến đến nhà cô giáo hoạ mi học bài.",
         "options": [
           {
             "id": "A",

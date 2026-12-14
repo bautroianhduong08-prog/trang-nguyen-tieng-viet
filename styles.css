@@ -779,6 +779,29 @@ body[data-theme="teal"] .tab-btn.active {
   line-height: 1.75;
 }
 
+.q-passage strong,
+.q-subprompt strong,
+.fill-sentence strong,
+.mcq-option strong,
+.match-item strong {
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.q-passage em,
+.q-prompt em,
+.q-subprompt em,
+.fill-sentence em,
+.mcq-option em {
+  font-style: italic;
+}
+
+.question-card u {
+  text-decoration: underline;
+  text-underline-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .q-credit {
   font-size: 0.9rem;
   color: var(--muted);
@@ -1455,6 +1478,43 @@ body[data-theme="teal"] .tab-btn.active {
   display: flex;
   justify-content: center;
   gap: 10px;
+}
+
+.backup-dialog {
+  max-width: 470px;
+}
+
+.backup-summary {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #1e293b !important;
+  margin-bottom: 14px !important;
+}
+
+.backup-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.backup-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.backup-file-label {
+  cursor: pointer;
+}
+
+.backup-status {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 20px;
+  color: var(--primary-dark);
 }
 
 /* Loading State */

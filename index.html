@@ -28,7 +28,27 @@
     </div>
   </div>
 
+  <div id="backup-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="dialog-card backup-dialog" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+      <div class="dialog-icon">💾</div>
+      <h3 id="backup-title">Sao lưu & Khôi phục tiến độ</h3>
+      <p id="backup-summary" class="backup-summary"></p>
+      <div class="backup-actions">
+        <button type="button" class="btn btn-primary" id="btn-backup-download">⬇️ Tải file <code>progress_backup.js</code> (đưa vào <code>data/</code> &amp; Git)</button>
+        <button type="button" class="btn btn-outline" id="btn-backup-copy">📋 Sao chép JSON sao lưu</button>
+        <label class="btn btn-outline backup-file-label" for="input-backup-file">📥 Nhập từ file (<code>.js</code> / <code>.json</code>)</label>
+        <input type="file" id="input-backup-file" accept=".js,.json,application/json,text/javascript" hidden>
+        <button type="button" class="btn btn-accent" id="btn-backup-git" style="display:none;">☁️ Khôi phục từ bản lưu Git</button>
+      </div>
+      <div id="backup-status" class="backup-status"></div>
+      <div class="dialog-actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-outline" id="btn-backup-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script src="data/grades.js"></script>
+  <script src="data/progress_backup.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

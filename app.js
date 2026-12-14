@@ -76,6 +76,14 @@
   const dialogMsg = document.getElementById("dialog-message");
   const dialogOk = document.getElementById("dialog-ok");
   const dialogCancel = document.getElementById("dialog-cancel");
+  const backupModal = document.getElementById("backup-modal");
+  const backupSummary = document.getElementById("backup-summary");
+  const backupStatus = document.getElementById("backup-status");
+  const btnBackupDownload = document.getElementById("btn-backup-download");
+  const btnBackupCopy = document.getElementById("btn-backup-copy");
+  const inputBackupFile = document.getElementById("input-backup-file");
+  const btnBackupGit = document.getElementById("btn-backup-git");
+  const btnBackupClose = document.getElementById("btn-backup-close");
   let pendingDialogOk = null;
   let pendingDialogCancel = null;
 
@@ -94,17 +102,138 @@
     if (typeof fn === "function") fn();
   });
 
+  function closeBackupModal() {
+    if (!backupModal) return;
+    backupModal.classList.remove("open");
+    backupModal.setAttribute("aria-hidden", "true");
+  }
+
+  function buildBackupPayload() {
+    return {
+      exportedAt: new Date().toISOString(),
+      progress,
+      drafts: loadAllDrafts()
+    };
+  }
+
+  function applyBackupPayload(rawObj) {
+    const srcProgress = rawObj?.progress && typeof rawObj.progress === "object" ? rawObj.progress : rawObj;
+    if (!srcProgress || typeof srcProgress !== "object" || !srcProgress.grades) {
+      throw new Error("Tệp sao lưu không hợp lệ.");
+    }
+    const nextProgress = {
+      grades: srcProgress.grades || {},
+      prefs: {
+        audioSpeed: srcProgress.prefs?.audioSpeed || 1.0,
+        autoSpeak: !!srcProgress.prefs?.autoSpeak,
+        lastGrade: srcProgress.prefs?.lastGrade || state.activeGradeId
+      }
+    };
+    progress = nextProgress;
+    state.audioSpeed = progress.prefs.audioSpeed;
+    state.autoSpeak = progress.prefs.autoSpeak;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    if (rawObj?.drafts && typeof rawObj.drafts === "object") {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(rawObj.drafts));
+    }
+    renderHome();
+  }
+
+  function openBackupModal() {
+    if (!backupModal) return;
+    const g1 = progress.grades?.lop1 || { bestScores: {}, wrongIds: [] };
+    const g4 = progress.grades?.lop4 || { bestScores: {}, wrongIds: [] };
+    const draftCount = Object.keys(loadAllDrafts()).length;
+    backupSummary.innerHTML =
+      `<strong>Lớp 1:</strong> ${Object.keys(g1.bestScores || {}).length} bộ đề đã làm • ${(g1.wrongIds || []).length} câu cần ôn<br>` +
+      `<strong>Lớp 4:</strong> ${Object.keys(g4.bestScores || {}).length} bộ đề đã làm • ${(g4.wrongIds || []).length} câu cần ôn` +
+      (draftCount ? `<br><strong>Bài đang làm dở:</strong> ${draftCount} bài` : "");
+    backupStatus.textContent = "";
+    const hasGitBackup = !!(window.TNTV_PROGRESS_BACKUP && window.TNTV_PROGRESS_BACKUP.progress);
+    if (btnBackupGit) btnBackupGit.style.display = hasGitBackup ? "" : "none";
+    backupModal.classList.add("open");
+    backupModal.setAttribute("aria-hidden", "false");
+  }
+
+  backupModal?.addEventListener("click", (e) => {
+    if (e.target === backupModal) closeBackupModal();
+  });
+  btnBackupClose?.addEventListener("click", closeBackupModal);
+
+  btnBackupDownload?.addEventListener("click", () => {
+    const payload = buildBackupPayload();
+    const content =
+      "// Bản sao lưu tiến độ học tập (từ localStorage) dùng để lưu trữ trên Git và khôi phục khi cần.\n" +
+      "window.TNTV_PROGRESS_BACKUP = " +
+      JSON.stringify(payload, null, 2) +
+      ";\n";
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "progress_backup.js";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    backupStatus.textContent = "✅ Đã tải progress_backup.js — chép vào thư mục data/ và push lên Git để lưu trữ.";
+  });
+
+  btnBackupCopy?.addEventListener("click", async () => {
+    const payloadStr = JSON.stringify(buildBackupPayload(), null, 2);
+    try {
+      await navigator.clipboard.writeText(payloadStr);
+      backupStatus.textContent = "✅ Đã sao chép JSON sao lưu vào bộ nhớ tạm!";
+    } catch (_) {
+      backupStatus.textContent = "⚠️ Trình duyệt chặn tự động sao chép, vui lòng dùng nút Tải file ở trên.";
+    }
+  });
+
+  inputBackupFile?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      let text = (await file.text()).trim();
+      const m = text.match(/window\.TNTV_PROGRESS_BACKUP\s*=\s*([\s\S]*?);?\s*$/);
+      if (m) text = m[1];
+      const parsed = JSON.parse(text);
+      applyBackupPayload(parsed);
+      openBackupModal();
+      backupStatus.textContent = "✅ Đã khôi phục tiến độ từ tệp sao lưu!";
+    } catch (err) {
+      backupStatus.textContent = "❌ Không đọc được tệp sao lưu: " + (err?.message || "định dạng không hợp lệ");
+    }
+  });
+
+  btnBackupGit?.addEventListener("click", () => {
+    try {
+      applyBackupPayload(window.TNTV_PROGRESS_BACKUP);
+      openBackupModal();
+      backupStatus.textContent = "✅ Đã khôi phục tiến độ từ bản lưu Git (data/progress_backup.js)!";
+    } catch (err) {
+      backupStatus.textContent = "❌ Không khôi phục được: " + (err?.message || "");
+    }
+  });
+
   window.addEventListener("resize", () => {
     if (state.screen === "exam") drawMatchLines();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (state.screen !== "exam") return;
-    if (lightbox.classList.contains("open") || confirmModal.classList.contains("open")) {
-      if (e.key === "Escape") {
+    if (e.key === "Escape") {
+      if (backupModal?.classList.contains("open")) {
+        closeBackupModal();
+        return;
+      }
+      if (lightbox.classList.contains("open") || confirmModal.classList.contains("open")) {
         lightbox.classList.remove("open");
         closeConfirmModal();
+        return;
       }
+    }
+    if (state.screen !== "exam") return;
+    if (lightbox.classList.contains("open") || confirmModal.classList.contains("open") || backupModal?.classList.contains("open")) {
       return;
     }
     const tag = document.activeElement?.tagName;
@@ -169,6 +298,14 @@
         if (legacy.prefs) {
           base.prefs.audioSpeed = legacy.prefs.audioSpeed || 1.0;
           base.prefs.autoSpeak = !!legacy.prefs.autoSpeak;
+        }
+      } else if (window.TNTV_PROGRESS_BACKUP?.progress?.grades) {
+        const bk = window.TNTV_PROGRESS_BACKUP;
+        base.grades = bk.progress.grades || {};
+        base.prefs = { ...base.prefs, ...(bk.progress.prefs || {}) };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(base));
+        if (bk.drafts && typeof bk.drafts === "object" && !localStorage.getItem(DRAFTS_KEY)) {
+          localStorage.setItem(DRAFTS_KEY, JSON.stringify(bk.drafts));
         }
       }
     } catch (_) {}
@@ -364,6 +501,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatRichText(str) {
+    let out = esc(str);
+    out = out.replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, "<u>$1</u>");
+    out = out.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[^*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\*)/g, "$1<em>$2</em>");
+    return out;
+  }
+
+  function stripRichText(str) {
+    return String(str ?? "")
+      .replace(/<\/?u>/gi, "")
+      .replace(/\*\*([^*\n]+?)\*\*/g, "$1")
+      .replace(/(^|[^*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\*)/g, "$1$2");
+  }
+
   function normText(s) {
     return String(s ?? "")
       .trim()
@@ -504,11 +656,11 @@
       updateSpeakBtn();
       return;
     }
-    const parts = [q.prompt];
-    if (q.subprompt) parts.push(q.subprompt.replace(/\[\.\.\.\]/g, "chỗ trống").replace(/\.{3,}/g, "chỗ trống"));
-    if (q.passage) parts.push(q.passage);
+    const parts = [stripRichText(q.prompt)];
+    if (q.subprompt) parts.push(stripRichText(q.subprompt).replace(/\[\.\.\.\]/g, "chỗ trống").replace(/\.{3,}/g, "chỗ trống"));
+    if (q.passage) parts.push(stripRichText(q.passage));
     if (q.type === "mcq" && q.options.every((o) => o.text)) {
-      parts.push(q.options.map((o) => `Đáp án ${o.id}: ${o.text}`).join(". "));
+      parts.push(q.options.map((o) => `Đáp án ${o.id}: ${stripRichText(o.text)}`).join(". "));
     }
     const utter = new SpeechSynthesisUtterance(parts.join(". "));
     utter.lang = "vi-VN";
@@ -772,6 +924,7 @@
               ? `<button type="button" class="btn btn-accent btn-sm" id="btn-review-wrong">Ôn ${wrongCount} câu sai</button>`
               : ""
           }
+          <button type="button" class="btn btn-outline btn-sm" id="btn-backup" title="Sao lưu hoặc khôi phục dữ liệu bé đã làm">💾 Sao lưu</button>
           ${
             canReset
               ? `<button type="button" class="btn btn-outline btn-sm" id="btn-reset-grade" title="Xóa điểm và tiến độ của ${esc(grade.label)}">↺ Đặt lại</button>`
@@ -1009,6 +1162,7 @@
       });
     });
 
+    document.getElementById("btn-backup")?.addEventListener("click", openBackupModal);
     document.getElementById("btn-review-wrong")?.addEventListener("click", startWrongReview);
   }
 
@@ -1084,10 +1238,10 @@
           </div>
         </div>
 
-        <h2 class="q-prompt">${esc(q.prompt)}</h2>
-        ${q.subprompt ? `<div class="q-subprompt">${esc(q.subprompt)}</div>` : ""}
-        ${q.passage ? `<div class="q-passage">${esc(q.passage)}</div>` : ""}
-        ${q.credit ? `<div class="q-credit">${esc(q.credit)}</div>` : ""}
+        <h2 class="q-prompt">${formatRichText(q.prompt)}</h2>
+        ${q.subprompt ? `<div class="q-subprompt">${formatRichText(q.subprompt)}</div>` : ""}
+        ${q.passage ? `<div class="q-passage">${formatRichText(q.passage)}</div>` : ""}
+        ${q.credit ? `<div class="q-credit">${formatRichText(q.credit)}</div>` : ""}
         ${qImgSrc ? `<div class="q-image-wrap"><img src="${esc(qImgSrc)}" alt="Hình minh họa câu ${q.num}" data-zoom="${esc(qImgSrc)}"></div>` : ""}
 
         <div id="question-body">${renderQuestionBody(q, userAns, isChecked, grade)}</div>
@@ -1097,8 +1251,8 @@
             ? `
           <div class="feedback-banner ${isOk ? "ok" : "bad"}">
             <div>${isOk ? `🎉 Chính xác! Giỏi quá ${grade.learnerCall} ơi!` : `💡 Chưa đúng rồi, ${grade.learnerCall} xem đáp án đúng nhé:`}</div>
-            ${!isOk ? `<div class="correct-answer-box">${esc(formatCorrectAnswer(q))}</div>` : ""}
-            <div class="feedback-explain">${esc(q.explain || "")}</div>
+            ${!isOk ? `<div class="correct-answer-box">${formatRichText(formatCorrectAnswer(q))}</div>` : ""}
+            <div class="feedback-explain">${formatRichText(q.explain || "")}</div>
           </div>`
             : ""
         }
@@ -1200,7 +1354,7 @@
                 return `
                   <button type="button" class="${cls}" data-opt="${esc(opt.id)}" ${isChecked ? "disabled" : ""}>
                     <span class="opt-key">${esc(opt.id)}</span>
-                    ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Đáp án ${esc(opt.id)}">` : `<span>${esc(opt.text)}</span>`}
+                    ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Đáp án ${esc(opt.id)}">` : `<span>${formatRichText(opt.text)}</span>`}
                   </button>
                 `;
               })
@@ -1211,14 +1365,18 @@
 
       case "fill_blank": {
         const vals = Array.isArray(userAns) ? userAns : q.blanks.map(() => "");
-        let html = q.template.replace(/\{(\d+)\}/g, (_, idxStr) => {
-          const i = Number(idxStr);
-          const b = q.blanks[i];
-          const val = vals[i] ?? "";
-          const blankOk = isChecked && b.answer.some((ok) => normText(ok) === normText(val));
+        let html = String(q.template ?? "")
+          .split(/(\{\d+\})/g)
+          .map((part) => {
+            const m = /^\{(\d+)\}$/.exec(part);
+            if (!m) return formatRichText(part);
+            const i = Number(m[1]);
+            const b = q.blanks[i];
+            const val = vals[i] ?? "";
+            const blankOk = isChecked && b.answer.some((ok) => normText(ok) === normText(val));
 
-          if (b.choices) {
-            return `<span class="inline-choices" data-blank="${i}">
+            if (b.choices) {
+              return `<span class="inline-choices" data-blank="${i}">
               ${b.choices
                 .map((ch) => {
                   let cls = "choice-pill";
@@ -1230,16 +1388,17 @@
                   } else if (isSel) {
                     cls += " selected";
                   }
-                  return `<button type="button" class="${cls}" data-blank-choice="${i}" data-val="${esc(ch)}" ${isChecked ? "disabled" : ""}>${esc(ch)}</button>`;
+                  return `<button type="button" class="${cls}" data-blank-choice="${i}" data-val="${esc(ch)}" ${isChecked ? "disabled" : ""}>${formatRichText(ch)}</button>`;
                 })
                 .join("")}
             </span>`;
-          }
+            }
 
-          let cls = "blank-input";
-          if (isChecked) cls += blankOk ? " correct-show" : " wrong-show";
-          return `<input class="${cls}" data-blank-input="${i}" value="${esc(val)}" placeholder="${esc(b.placeholder || "...")}" ${b.inputType === "number" ? 'inputmode="numeric"' : ""} ${isChecked ? "disabled" : ""}>`;
-        });
+            let cls = "blank-input";
+            if (isChecked) cls += blankOk ? " correct-show" : " wrong-show";
+            return `<input class="${cls}" data-blank-input="${i}" value="${esc(val)}" placeholder="${esc(b.placeholder || "...")}" ${b.inputType === "number" ? 'inputmode="numeric"' : ""} ${isChecked ? "disabled" : ""}>`;
+          })
+          .join("");
 
         const hasNumberBlank = q.blanks.some((b) => b.inputType === "number");
         const keypad =
@@ -1281,7 +1440,7 @@
                   return `
                     <button type="button" class="match-item ${isPick ? "active-pick" : ""}" data-left="${esc(l.id)}" style="${style}" ${isChecked ? "disabled" : ""}>
                       ${isConn ? `<span class="match-pair-badge" style="background:${badgeColor};">${idx + 1}</span>` : ""}
-                      ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Mục trái">` : `<span>${esc(l.text)}</span>`}
+                      ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Mục trái">` : `<span>${formatRichText(l.text)}</span>`}
                     </button>
                   `;
                 })
@@ -1311,7 +1470,7 @@
                   return `
                     <button type="button" class="match-item" data-right="${esc(r.id)}" style="${style}" ${isChecked ? "disabled" : ""}>
                       ${linkedLeftId ? `<span class="match-pair-badge" style="background:${badgeColor};">${leftIdx + 1}</span>` : ""}
-                      ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(r.alt || "Mục phải")}">` : `<span>${esc(r.text)}</span>`}
+                      ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(r.alt || "Mục phải")}">` : `<span>${formatRichText(r.text)}</span>`}
                     </button>
                   `;
                 })
@@ -1800,8 +1959,8 @@
                     (r) => `
                   <div class="review-row ${r.ok ? "ok" : "bad"}">
                     <div>
-                      <strong>${r.ok ? "✅" : "❌"} Câu ${r.q.num}:</strong> ${esc(r.q.prompt)}
-                      ${!r.ok && r.q.explain ? `<div style="font-size:0.9rem;color:#475569;margin-top:4px;">💡 ${esc(r.q.explain)}</div>` : ""}
+                      <strong>${r.ok ? "✅" : "❌"} Câu ${r.q.num}:</strong> ${formatRichText(r.q.prompt)}
+                      ${!r.ok && r.q.explain ? `<div style="font-size:0.9rem;color:#475569;margin-top:4px;">💡 ${formatRichText(r.q.explain)}</div>` : ""}
                     </div>
                     <button type="button" class="btn btn-outline btn-sm" data-view-q="${r.idx}">Xem lại</button>
                   </div>

@@ -808,7 +808,7 @@ window.TNTV_DATA.exams.push(...[
         "id": "l4-d6-q27",
         "num": 27,
         "type": "matching",
-        "prompt": "Hãy ghép 2 vế với nhau để tạo thành cặp từ có nghĩa trái ngược nhau.",
+        "prompt": "Hãy ghép 2 vế với nhau để tạo thành cặp từ có nghĩa trái ngược.",
         "left": [
           {
             "id": "l1",
@@ -1590,7 +1590,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 20,
         "type": "fill_blank",
         "prompt": "Điền các từ thích hợp trong ngoặc vào chỗ trống sau:",
-        "template": "Sân trường {0} đã đơm hoa\nTiếng ve xanh mướt bài ca gọi {1}",
+        "template": "Sân trường {0} đã đơm hoa\nTiếng ve xanh mướt bài ca gọi {1}.",
         "credit": "(Theo Nguyễn Trọng Hoàn)",
         "blanks": [
           {
@@ -2378,8 +2378,8 @@ window.TNTV_DATA.exams.push(...[
         "id": "l4-d8-q13",
         "num": 13,
         "type": "mcq",
-        "prompt": "Thành ngữ, tục ngữ nào dưới đây có thể thay thế cho cụm từ \"mạnh khoẻ, bình an, vượt qua được mọi gian lao, trở ngại\" trong câu văn sau?",
-        "passage": "Trước khi anh đi, cụ già đến thăm và chúc anh lên đường mạnh khoẻ, bình an, vượt qua được mọi gian lao, trở ngại.",
+        "prompt": "Thành ngữ, tục ngữ nào dưới đây có thể thay thế cho đoạn in đậm trong câu văn sau?",
+        "passage": "Trước khi anh đi, cụ già đến thăm và chúc anh lên đường **mạnh khoẻ, bình an, vượt qua được mọi gian lao, trở ngại**.",
         "options": [
           {
             "id": "A",
@@ -2438,7 +2438,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 15,
         "type": "mcq",
         "prompt": "Đọc đoạn văn dưới đây và chọn đáp án đúng.",
-        "passage": "(1) Năm lên bảy tuổi, bố tặng tôi một chiếc chuông gió. (2) Những quả chuông sứ ngời lên lớp men bóng với hoa văn ngộ nghĩnh, vui tươi. (3) Bố lắc nhẹ cho tôi nghe. (4) Tiếng chuông gió lanh canh, trong trẻo như giọng cười. (4) Tôi ngẩn ngơ trước vẻ yểu điệu của những quả chuông nhỏ xinh đung đưa trên những sợi dây cước mảnh mai. (5) Nó có gì thật trong sáng và cũng rất mộng mơ.",
+        "passage": "(1) Năm lên bảy tuổi, bố tặng tôi một chiếc chuông gió. (2) Những quả chuông sứ ngời lên lớp men bóng với hoa văn **ngộ nghĩnh**, vui tươi. (3) Bố lắc nhẹ cho tôi nghe. (4) Tiếng chuông gió lanh canh, **trong trẻo** như giọng cười. (4) Tôi ngẩn ngơ trước vẻ yểu điệu của những quả chuông nhỏ xinh **đung đưa** trên những sợi dây cước mảnh mai. (5) Nó có gì thật trong sáng và cũng rất mộng mơ.",
         "credit": "(Theo Đan Thi)",
         "options": [
           {
@@ -2686,7 +2686,7 @@ window.TNTV_DATA.exams.push(...[
           "t",
           "r"
         ],
-        "answer": "trungthực",
+        "answer": "trung thực",
         "explain": "Ghép các chữ cái đã cho theo đúng thứ tự được từ \"trung thực\"."
       },
       {
@@ -2957,7 +2957,7 @@ window.TNTV_DATA.exams.push(...[
           },
           {
             "id": "C",
-            "text": "ngọt ngào"
+            "text": "ngọt nghào"
           },
           {
             "id": "D",
@@ -2967,7 +2967,7 @@ window.TNTV_DATA.exams.push(...[
         "answer": [
           "D"
         ],
-        "explain": "\"Nghĩ ngợi\" viết đúng quy tắc chính tả (ng đứng trước i cần viết thành ngh). Lưu ý: \"ngịch ngợm\" đúng phải là \"nghịch ngợm\", \"nghành nghề\" đúng phải là \"ngành nghề\"."
+        "explain": "\"Nghĩ ngợi\" viết đúng quy tắc chính tả (ng đứng trước i cần viết thành ngh). Lưu ý: \"ngịch ngợm\" đúng phải là \"nghịch ngợm\", \"nghành nghề\" đúng phải là \"ngành nghề\", \"ngọt nghào\" đúng phải là \"ngọt ngào\"."
       },
       {
         "id": "l4-d9-q3",
@@ -3162,9 +3162,9 @@ window.TNTV_DATA.exams.push(...[
           }
         ],
         "answer": [
-          "B"
+          "D"
         ],
-        "explain": "Đáp án theo tài liệu gốc chọn B (mô tả mấy cây nấm mới mọc trong bức tranh).",
+        "explain": "\"Hàng cây cao đứng trầm ngâm hai bên đường.\" sử dụng biện pháp nhân hoá (\"đứng trầm ngâm\") miêu tả bức tranh (lưu ý: tài liệu gốc in nhầm đáp án B, vốn dùng biện pháp so sánh \"như chiếc ô nhỏ xinh\").",
         "img": "assets/crops/l4_d9_q9.jpg"
       },
       {
@@ -3748,8 +3748,8 @@ window.TNTV_DATA.exams.push(...[
             ],
             "choices": [
               "xanh xao",
-              "xanh non",
-              "xanh mượt"
+              "xanh mượt",
+              "vàng xộm"
             ]
           }
         ],
@@ -3844,9 +3844,9 @@ window.TNTV_DATA.exams.push(...[
           }
         ],
         "answer": [
-          "B"
+          "D"
         ],
-        "explain": "Đáp án theo tài liệu gốc chọn B (\"Chú gà trống gáy vang nhắc mọi người thức dậy.\")."
+        "explain": "\"Rất đẹp với bộ lông óng mượt\" nêu đặc điểm của chú gà trống, tạo thành câu nêu đặc điểm (lưu ý: tài liệu gốc in nhầm đáp án B, vốn là câu nêu hoạt động)."
       },
       {
         "id": "l4-d10-q4",
@@ -4050,9 +4050,9 @@ window.TNTV_DATA.exams.push(...[
           }
         ],
         "answer": [
-          "C"
+          "B"
         ],
-        "explain": "Đáp án theo tài liệu gốc chọn C (\"nghiệm\")."
+        "explain": "\"Thu lu\" là tính từ (miêu tả dáng vẻ co tròn lại); \"tiếp thu\", \"nghiệm thu\", \"thu thập\" đều là động từ (lưu ý: tài liệu gốc in nhầm đáp án C)."
       },
       {
         "id": "l4-d10-q11",
@@ -4512,7 +4512,7 @@ window.TNTV_DATA.exams.push(...[
         "id": "l4-d10-q27",
         "num": 27,
         "type": "categorize",
-        "prompt": "Hãy xếp các cặp từ vào nhóm thích hợp",
+        "prompt": "Hãy xếp các cặp từ vào nhóm thích hợp:",
         "items": [
           "tiết kiệm - hoang phí",
           "mảnh mai - mạnh mẽ",

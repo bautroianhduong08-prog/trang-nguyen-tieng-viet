@@ -377,8 +377,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 14,
         "type": "mcq",
         "prompt": "Thành ngữ, tục ngữ nào dưới đây có thể thay thế cho phần in đậm trong câu văn sau?",
-        "passage": "Cô Hương là một người chăm chỉ, ăn ở ngay thẳng, thật thà, không bao giờ gian dối.",
-        "subprompt": "(Phần in đậm: ăn ở ngay thẳng, thật thà, không bao giờ gian dối)",
+        "passage": "Cô Hương là một người chăm chỉ, **ăn ở ngay thẳng, thật thà, không bao giờ gian dối.**",
         "options": [
           {
             "id": "A",
@@ -408,9 +407,8 @@ window.TNTV_DATA.exams.push(...[
         "type": "mcq",
         "multi": true,
         "prompt": "Đọc đoạn văn dưới đây và chọn các đáp án đúng.",
-        "passage": "(1) Hoa sầu riêng trổ vào cuối năm. (2) Gió đưa hương thơm ngát như hương cau, hương bưởi toả khắp khu vườn. (3) Hoa đậu từng chùm, màu trắng ngà. (4) Cánh hoa nhỏ như vảy cá, hao hao giống cánh sen con, lác đác vài nhuỵ, li ti giữa những cánh hoa. (5) Mỗi cuống hoa ra một trái. (6) Nhìn trái sầu riêng lủng lẳng dưới cành trông giống những tổ kiến. (7) Mùa trái rộ vào dạo tháng Tư, tháng Năm ta.",
+        "passage": "(1) Hoa sầu riêng trổ vào cuối năm. (2) Gió đưa hương **thơm ngát** như hương cau, hương bưởi toả khắp khu vườn. (3) Hoa đậu từng chùm, màu trắng ngà. (4) Cánh hoa nhỏ như vảy cá, hao hao giống cánh sen con, **lác đác** vài nhuỵ, **li ti** giữa những cánh hoa. (5) Mỗi cuống hoa ra một trái. (6) Nhìn trái sầu riêng **lủng lẳng** dưới cành trông giống những tổ kiến. (7) Mùa trái rộ vào dạo tháng Tư, tháng Năm ta.",
         "credit": "(Mai Văn Tạo)",
-        "subprompt": "(Các từ in đậm trong đoạn văn: thơm ngát, lác đác, li ti, lủng lẳng)",
         "options": [
           {
             "id": "A",
@@ -1210,8 +1208,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 13,
         "type": "mcq",
         "prompt": "Thành ngữ, tục ngữ nào dưới đây có thể thay thế cho phần in đậm trong câu văn sau?",
-        "passage": "Mẹ dặn em phải biết trân trọng hạt gạo vì người nông dân phải trải qua nhiều vất vả, khổ cực mới có thể làm ra nó.",
-        "subprompt": "(Phần in đậm: phải trải qua nhiều vất vả, khổ cực)",
+        "passage": "Mẹ dặn em phải biết trân trọng hạt gạo vì người nông dân **phải trải qua nhiều vất vả, khổ cực** mới có thể làm ra nó.",
         "options": [
           {
             "id": "A",
@@ -1270,8 +1267,7 @@ window.TNTV_DATA.exams.push(...[
         "type": "mcq",
         "multi": true,
         "prompt": "Đọc đoạn văn dưới đây và chọn các đáp án đúng.",
-        "passage": "(1) Giữa những ngày hè oi ả thế này, còn gì tuyệt hơn là một buổi tối gió lộng. (2) Không cần phải chờ lâu, chỉ cần nhìn thấy ánh mặt trời đỏ ối buổi hoàng hôn sắp tắt, những cơn gió đã lộng hành khắp phố phường, tràn vào những căn nhà mở cửa. (3) Mặt trời đã thiếp đi ở nơi đâu xa lắm, vậy mà một mảng trời phía tây vẫn còn vương vất những sợi tơ đỏ của ánh chiều tà. (4) Những ánh đèn điện sáng rực dần thay thế cho mặt trời. (5) Những đại lộ rộng thênh thang như dát vàng ánh sáng đèn điện, đông nghịt người xe.",
-        "subprompt": "(Các từ in đậm trong đoạn văn: oi ả, sáng rực, thênh thang, đông nghịt)",
+        "passage": "(1) Giữa những ngày hè **oi ả** thế này, còn gì tuyệt hơn là một buổi tối gió lộng. (2) Không cần phải chờ lâu, chỉ cần nhìn thấy ánh mặt trời đỏ ối buổi hoàng hôn sắp tắt, những cơn gió đã lộng hành khắp phố phường, tràn vào những căn nhà mở cửa. (3) Mặt trời đã thiếp đi ở nơi đâu xa lắm, vậy mà một mảng trời phía tây vẫn còn vương vất những sợi tơ đỏ của ánh chiều tà. (4) Những ánh đèn điện **sáng rực** dần thay thế cho mặt trời. (5) Những đại lộ rộng **thênh thang** như dát vàng ánh sáng đèn điện, **đông nghịt** người xe.",
         "options": [
           {
             "id": "A",
@@ -1933,7 +1929,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 8,
         "type": "mcq",
         "prompt": "Trong tiết Tập làm văn, cô giáo yêu cầu cả lớp viết lại câu văn dưới đây cho sinh động, gợi tả hơn bằng cách sử dụng biện pháp so sánh. Theo em, bạn nào viết câu văn đúng nhất với yêu cầu của cô giáo?",
-        "passage": "Sau cơn mưa, cầu vồng xuất hiện trên bầu trời.\nBa bạn Hoa, Mai, Đào đã viết như sau:\nBạn Hoa: Sau cơn mưa, cầu vồng rực rỡ sắc màu xuất hiện trên bầu trời xanh.\nBạn Mai: Cầu vồng tô điểm cho bầu trời trong xanh bằng những dải màu sặc sỡ của mình.\nBạn Đào: Sau cơn mưa, cầu vồng như một chiếc khăn nhiều màu sắc vắt ngang bầu trời xanh.",
+        "passage": "*Sau cơn mưa, cầu vồng xuất hiện trên bầu trời.*\nBa bạn Hoa, Mai, Đào đã viết như sau:\nBạn Hoa: Sau cơn mưa, cầu vồng rực rỡ sắc màu xuất hiện trên bầu trời xanh.\nBạn Mai: Cầu vồng tô điểm cho bầu trời trong xanh bằng những dải màu sặc sỡ của mình.\nBạn Đào: Sau cơn mưa, cầu vồng như một chiếc khăn nhiều màu sắc vắt ngang bầu trời xanh.",
         "options": [
           {
             "id": "A",
@@ -1958,7 +1954,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 9,
         "type": "mcq",
         "prompt": "Đọc đoạn văn sau và chọn đáp án đúng.",
-        "passage": "(1) Đường Lâm là một ngôi làng cổ có truyền thống lịch sử lâu đời, nằm ở ngoại thành Hà Nội. (2) Nơi đây có vẻ đẹp cổ kính, yên bình với những bức tường đá ong vàng sậm và đường làng lát gạch. (3) Hiện nay, làng cổ Đường Lâm vẫn còn lưu giữ được những nét văn hoá đặc sắc của một ngôi làng Việt xưa với cổng làng, cây đa, bến nước, sân đình,... (4) Đến đây, du khách không chỉ được chiêm ngưỡng, hoà mình vào không gian văn hoá mà còn được thưởng thức nhiều món ăn ngon. (5) Chè lam, kẹo dồi, bánh tẻ là những đặc sản thơm ngon của vùng đất này.",
+        "passage": "(1) Đường Lâm là một ngôi làng cổ có truyền thống lịch sử lâu đời, nằm ở ngoại thành Hà Nội. (2) Nơi đây có vẻ đẹp **cổ kính**, yên bình với những bức tường đá ong vàng sậm và đường làng lát gạch. (3) Hiện nay, làng cổ Đường Lâm vẫn còn **lưu giữ** được những nét văn hoá đặc sắc của một ngôi làng Việt xưa với cổng làng, cây đa, bến nước, sân đình,... (4) Đến đây, du khách không chỉ được **chiêm ngưỡng**, hoà mình vào không gian văn hoá mà còn được **thưởng thức** nhiều món ăn ngon. (5) Chè lam, kẹo dồi, bánh tẻ là những đặc sản thơm ngon của vùng đất này.",
         "credit": "(Theo Thu Hoài)",
         "options": [
           {
@@ -2480,7 +2476,7 @@ window.TNTV_DATA.exams.push(...[
         "blanks": [
           {
             "answer": [
-              "thưởng"
+              "lao"
             ],
             "choices": [
               "lao",
@@ -2489,7 +2485,7 @@ window.TNTV_DATA.exams.push(...[
             ]
           }
         ],
-        "explain": "Theo đáp án của đề thi chọn tiếng \"thưởng\" (lưu ý: theo từ loại chuẩn, \"giải lao\" là động từ còn \"giải thưởng\" là danh từ)."
+        "explain": "Tiếng \"giải\" ghép với tiếng \"lao\" tạo thành động từ \"giải lao\" (lưu ý: đáp án gốc trong đề thi in đậm nhầm \"thưởng\", nhưng \"giải thưởng\" là danh từ)."
       },
       {
         "id": "l4-d13-q28",
@@ -3126,8 +3122,7 @@ window.TNTV_DATA.exams.push(...[
           },
           {
             "answer": [
-              "?",
-              "."
+              "?"
             ],
             "choices": [
               "?",
@@ -3275,7 +3270,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 26,
         "type": "fill_blank",
         "prompt": "Điền vào chỗ trống s hay x?",
-        "template": "{0}uối nhoà\n{1}au cây\n{2}ao mà\n{3}ông sâu\nsông {4}âu\n{5}ẽ đi\n{6}ừng sững\nsừng {7}ững\ncửa {8}ổ",
+        "template": "Mặt trời theo về thành phố\nTiếng {0}uối nhoà dần {1}au cây\nCon đường {2}ao mà rộng thế\n{3}ông {4}âu chẳng lội được qua\nNgười {5}ẽ đi như gió thổi\nNgước lên mới thấy mái nhà\nNhà cao {6}ừng {7}ững như núi\nNhững ô cửa {8}ổ gió reo",
         "credit": "(Theo Nguyễn Thái Vận)",
         "blanks": [
           {
@@ -3310,14 +3305,14 @@ window.TNTV_DATA.exams.push(...[
           },
           {
             "answer": [
-              "s",
-              "S"
+              "S",
+              "s"
             ],
             "choices": [
-              "s",
-              "x"
+              "S",
+              "X"
             ],
-            "placeholder": "s/x"
+            "placeholder": "S/X"
           },
           {
             "answer": [

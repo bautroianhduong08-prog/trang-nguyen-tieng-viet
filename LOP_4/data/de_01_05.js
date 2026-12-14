@@ -210,7 +210,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 8,
         "type": "mcq",
         "prompt": "Trong tiết Tập làm văn, cô giáo yêu cầu cả lớp viết lại câu văn dưới đây cho sinh động, gợi tả hơn bằng cách sử dụng biện pháp so sánh. Theo em, bạn nào viết câu văn đúng nhất với yêu cầu của cô giáo?",
-        "passage": "Sau cơn mưa, cầu vồng xuất hiện trên bầu trời.\nBa bạn Hoa, Mai, Đào đã viết như sau:\nBạn Hoa: Sau cơn mưa, cầu vồng rực rỡ sắc màu xuất hiện trên bầu trời xanh.\nBạn Mai: Cầu vồng tô điểm cho bầu trời trong xanh bằng những dải màu sặc sỡ của mình.\nBạn Đào: Sau cơn mưa, cầu vồng như một chiếc khăn nhiều màu sắc vắt ngang bầu trời xanh.",
+        "passage": "*Sau cơn mưa, cầu vồng xuất hiện trên bầu trời.*\nBa bạn Hoa, Mai, Đào đã viết như sau:\nBạn Hoa: Sau cơn mưa, cầu vồng rực rỡ sắc màu xuất hiện trên bầu trời xanh.\nBạn Mai: Cầu vồng tô điểm cho bầu trời trong xanh bằng những dải màu sặc sỡ của mình.\nBạn Đào: Sau cơn mưa, cầu vồng như một chiếc khăn nhiều màu sắc vắt ngang bầu trời xanh.",
         "options": [
           {
             "id": "A",
@@ -235,7 +235,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 9,
         "type": "mcq",
         "prompt": "Đọc đoạn văn sau và chọn đáp án đúng.",
-        "passage": "(1) Đường Lâm là một ngôi làng cổ có truyền thống lịch sử lâu đời, nằm ở ngoại thành Hà Nội. (2) Nơi đây có vẻ đẹp cổ kính, yên bình với những bức tường đá ong vàng sậm và đường làng lát gạch. (3) Hiện nay, làng cổ Đường Lâm vẫn còn lưu giữ được những nét văn hoá đặc sắc của một ngôi làng Việt xưa với cổng làng, cây đa, bến nước, sân đình,... (4) Đến đây, du khách không chỉ được chiêm ngưỡng, hoà mình vào không gian văn hoá mà còn được thưởng thức nhiều món ăn ngon. (5) Chè lam, kẹo dồi, bánh tẻ là những đặc sản thơm ngon của vùng đất này.",
+        "passage": "(1) Đường Lâm là một ngôi làng cổ có truyền thống lịch sử lâu đời, nằm ở ngoại thành Hà Nội. (2) Nơi đây có vẻ đẹp **cổ kính**, yên bình với những bức tường đá ong vàng sậm và đường làng lát gạch. (3) Hiện nay, làng cổ Đường Lâm vẫn còn **lưu giữ** được những nét văn hoá đặc sắc của một ngôi làng Việt xưa với cổng làng, cây đa, bến nước, sân đình,... (4) Đến đây, du khách không chỉ được **chiêm ngưỡng**, hoà mình vào không gian văn hoá mà còn được **thưởng thức** nhiều món ăn ngon. (5) Chè lam, kẹo dồi, bánh tẻ là những đặc sản thơm ngon của vùng đất này.",
         "credit": "Theo Thu Hoài",
         "options": [
           {
@@ -757,7 +757,7 @@ window.TNTV_DATA.exams.push(...[
         "blanks": [
           {
             "answer": [
-              "thưởng"
+              "lao"
             ],
             "choices": [
               "lao",
@@ -767,7 +767,7 @@ window.TNTV_DATA.exams.push(...[
             "placeholder": "chọn tiếng"
           }
         ],
-        "explain": "Theo đáp án, chọn tiếng \"thưởng\" (ghép với \"giải\" thành \"giải thưởng\")."
+        "explain": "Tiếng \"giải\" ghép với tiếng \"lao\" tạo thành động từ \"giải lao\" (tạm nghỉ giữa giờ làm việc, học tập)."
       },
       {
         "id": "l4-d1-q28",
@@ -1028,7 +1028,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 7,
         "type": "mcq",
         "prompt": "Trong tiết Tập làm văn, cô giáo yêu cầu cả lớp viết lại câu văn dưới đây cho sinh động, gợi tả hơn bằng cách sử dụng biện pháp so sánh. Theo em, bạn nào viết câu văn đúng nhất với yêu cầu của cô giáo?",
-        "passage": "Đầu làng em có một cây đa.\nBa bạn Hoà, Minh, Hạnh viết như sau:\nBạn Hoà: Ở đầu làng, cây đa già vươn cành lá che mát cho mọi người.\nBạn Minh: Cây đa đứng sừng sững như người canh gác cho ngôi làng.\nBạn Hạnh: Đầu làng em có một bác đa cổ thụ cao lớn.",
+        "passage": "*Đầu làng em có một cây đa.*\nBa bạn Hoà, Minh, Hạnh viết như sau:\nBạn Hoà: Ở đầu làng, cây đa già vươn cành lá che mát cho mọi người.\nBạn Minh: Cây đa đứng sừng sững như người canh gác cho ngôi làng.\nBạn Hạnh: Đầu làng em có một bác đa cổ thụ cao lớn.",
         "options": [
           {
             "id": "A",
@@ -1082,7 +1082,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 9,
         "type": "mcq",
         "prompt": "Đọc đoạn văn sau và chọn đáp án đúng.",
-        "passage": "(1) Hoa phượng vĩ là dấu hiệu của mùa hè, mùa các bạn học sinh phải chia tay thầy cô, bạn bè. (2) Từ đầu tháng Năm, từng chùm hoa phượng đã đỏ rực như những đốm lửa lớn trong cành lá xanh. (3) Nắng hè càng chói chang, hoa phượng lại càng thắm đỏ. (4) Trên những cành phượng thắm, đàn ve kêu vang khúc ca rộn rã của mùa hạ. (5) Bên những gốc phượng già, các cô cậu học trò nhặt cánh phượng rơi, nâng niu ép vào từng trang lưu bút.",
+        "passage": "(1) Hoa phượng vĩ là dấu hiệu của mùa hè, mùa các bạn học sinh phải chia tay thầy cô, bạn bè. (2) Từ đầu tháng Năm, từng chùm hoa phượng đã **đỏ rực** như những đốm lửa lớn trong cành lá xanh. (3) Nắng hè càng **chói chang**, hoa phượng lại càng thắm đỏ. (4) Trên những cành phượng thắm, đàn ve kêu vang khúc ca **rộn rã** của mùa hạ. (5) Bên những gốc phượng già, các cô cậu học trò nhặt cánh phượng rơi, **nâng niu** ép vào từng trang lưu bút.",
         "credit": "Theo Thanh Trang",
         "options": [
           {
@@ -1918,7 +1918,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 8,
         "type": "mcq",
         "prompt": "Trong tiết Tập làm văn, cô giáo yêu cầu cả lớp viết lại câu văn dưới đây cho sinh động, gợi tả hơn bằng cách sử dụng biện pháp so sánh.",
-        "passage": "Luỹ tre xanh rì che mát con đường làng.\nBa bạn Hoà, Mạnh, Đức đã viết như sau:\nBạn Hoà: Luỹ tre như một mái vòm xanh rì, che mát con đường làng.\nBạn Mạnh: Luỹ tre xanh vươn cao, che mát cho con đường làng.\nBạn Đức: Đường làng em lúc nào cũng râm mát nhờ có bóng tre xanh.",
+        "passage": "*Luỹ tre xanh rì che mát con đường làng.*\nBa bạn Hoà, Mạnh, Đức đã viết như sau:\nBạn Hoà: Luỹ tre như một mái vòm xanh rì, che mát con đường làng.\nBạn Mạnh: Luỹ tre xanh vươn cao, che mát cho con đường làng.\nBạn Đức: Đường làng em lúc nào cũng râm mát nhờ có bóng tre xanh.",
         "subprompt": "Theo em, bạn nào viết câu văn đúng nhất với yêu cầu của cô giáo?",
         "options": [
           {
@@ -1944,7 +1944,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 9,
         "type": "mcq",
         "prompt": "Đọc đoạn văn sau và chọn đáp án đúng.",
-        "passage": "(1) Múa rối nước là loại hình nghệ thuật sân khấu dân gian truyền thống có từ lâu đời ở nước ta.\n(2) Miền đồng bằng châu thổ sông Hồng là nơi sinh ra nghệ thuật múa rối nước. (3) Những nghệ nhân thường đứng sau một tấm màn, điều khiển các con rối di chuyển trên mặt nước. (4) Những tiết mục biểu diễn múa rối nước thường rất ấn tượng, độc đáo bởi có sự kết hợp hài hoà giữa âm thanh, ánh sáng và những con rối sinh động.",
+        "passage": "(1) Múa rối nước là loại hình nghệ thuật sân khấu dân gian truyền thống có từ lâu đời ở nước ta.\n(2) Miền đồng bằng châu thổ sông Hồng là nơi sinh ra nghệ thuật múa rối nước. (3) Những nghệ nhân thường đứng sau một tấm màn, **điều khiển** các con rối **di chuyển** trên mặt nước. (4) Những tiết mục biểu diễn múa rối nước thường rất ấn tượng, độc đáo bởi có sự **kết hợp** hài hoà giữa âm thanh, ánh sáng và những con rối **sinh động**.",
         "credit": "(Theo Minh Thương)",
         "options": [
           {
@@ -2658,7 +2658,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 4,
         "type": "mcq",
         "prompt": "Thành ngữ nào có thể thay thế đoạn in đậm trong câu văn sau?",
-        "passage": "Chú Hoà là người thành đạt, có công danh, sự nghiệp.",
+        "passage": "Chú Hoà là người **thành đạt, có công danh, sự nghiệp.**",
         "options": [
           {
             "id": "A",
@@ -2716,7 +2716,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 6,
         "type": "fill_blank",
         "prompt": "Điền từ còn thiếu để hoàn thành câu tục ngữ sau:",
-        "template": "Lửa thử vàng, gian nan thử {0}.",
+        "template": "Lửa thử vàng, gian nan thử {0}",
         "blanks": [
           {
             "answer": [
@@ -3402,7 +3402,7 @@ window.TNTV_DATA.exams.push(...[
         "prompt": "Đọc đoạn thơ sau và trả lời câu hỏi:",
         "passage": "\"Chim mừng, ríu cánh vỗ\nRủ nhau về càng đông\nCào cào áo xanh, đỏ\nGiã gạo ngay ngoài đồng.\n\nHạt níu hạt trĩu bông\nĐung đưa nhờ chị gió\nMách tin mùa chín rộ\nĐến từng ngõ, từng nhà.\"",
         "credit": "(Mùa gặt - Quang Khải)",
-        "subprompt": "Chim được nhân hoá bằng cách nào?",
+        "subprompt": "Chim được nhân hóa bằng cách nào?",
         "options": [
           {
             "id": "A",
@@ -4112,7 +4112,7 @@ window.TNTV_DATA.exams.push(...[
         "type": "fill_blank",
         "prompt": "Điền tính từ thích hợp trong ngoặc đơn vào chỗ trống để hoàn thiện đoạn văn miêu tả hoa giấy.",
         "subprompt": "(mỏng manh, kín, dày dặn, rực rỡ)",
-        "template": "Mỗi cánh hoa giấy giống hệt một chiếc lá, chỉ có điều mỏng manh hơn và có màu sắc {0}. Lớp lớp hoa giấy rải kín mặt sân, nhưng chỉ cần một làn gió thoảng, chúng liền tản mát bay đi mất.",
+        "template": "Mỗi cánh hoa giấy giống hệt một chiếc lá, chỉ có điều *mỏng manh* hơn và có màu sắc {0}. Lớp lớp hoa giấy rải *kín* mặt sân, nhưng chỉ cần một làn gió thoảng, chúng liền tản mát bay đi mất.",
         "credit": "(Theo Trần Hoài Dương)",
         "blanks": [
           {
