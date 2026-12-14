@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạng Nguyên Tiếng Việt - Luyện Thi Đa Khối Lớp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="blue">
+  <div id="app" class="app-shell"></div>
+
+  <div id="lightbox" class="modal-backdrop" title="Bấm để đóng">
+    <img id="lightbox-img" src="" alt="Phóng to hình ảnh">
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="dialog-icon" id="dialog-icon">📝</div>
+      <h3 id="dialog-title">Xác nhận nộp bài</h3>
+      <p id="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="dialog-cancel">Làm tiếp</button>
+        <button type="button" class="btn btn-success" id="dialog-ok">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/grades.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
