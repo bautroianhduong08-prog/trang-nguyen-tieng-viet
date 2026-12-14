@@ -1,6 +1,7 @@
 (function () {
   const GRADES = window.TNTV_GRADES || [];
   const STORAGE_KEY = "tntv_progress_v3";
+  const DRAFTS_KEY = "tntv_drafts_v1";
   const MATCH_COLORS = ["#2563eb", "#16a34a", "#d97706", "#db2777", "#7c3aed"];
 
   const TYPE_LABELS = {
@@ -76,9 +77,14 @@
   const dialogOk = document.getElementById("dialog-ok");
   const dialogCancel = document.getElementById("dialog-cancel");
   let pendingDialogOk = null;
+  let pendingDialogCancel = null;
 
   lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
-  dialogCancel.addEventListener("click", closeConfirmModal);
+  dialogCancel.addEventListener("click", () => {
+    const fn = pendingDialogCancel;
+    closeConfirmModal();
+    if (typeof fn === "function") fn();
+  });
   confirmModal.addEventListener("click", (e) => {
     if (e.target === confirmModal) closeConfirmModal();
   });
@@ -252,12 +258,22 @@
     render();
   }
 
-  function openConfirmModal({ icon = "📝", title, message, okLabel = "Xác nhận", onOk }) {
+  function openConfirmModal({
+    icon = "📝",
+    title,
+    message,
+    okLabel = "Xác nhận",
+    cancelLabel = "Đóng",
+    onOk,
+    onCancel = null
+  }) {
     dialogIcon.textContent = icon;
     dialogTitle.textContent = title;
     dialogMsg.textContent = message;
     dialogOk.textContent = okLabel;
+    dialogCancel.textContent = cancelLabel;
     pendingDialogOk = onOk;
+    pendingDialogCancel = onCancel;
     confirmModal.classList.add("open");
     confirmModal.setAttribute("aria-hidden", "false");
   }
@@ -266,6 +282,73 @@
     confirmModal.classList.remove("open");
     confirmModal.setAttribute("aria-hidden", "true");
     pendingDialogOk = null;
+    pendingDialogCancel = null;
+  }
+
+  function loadAllDrafts() {
+    try {
+      const raw = localStorage.getItem(DRAFTS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function draftKey(gradeId, examId) {
+    return `${gradeId}::${examId}`;
+  }
+
+  function getExamDraft(examId, gradeId = state.activeGradeId) {
+    if (!examId || examId === "wrong-review") return null;
+    const all = loadAllDrafts();
+    return all[draftKey(gradeId, examId)] || null;
+  }
+
+  function saveCurrentDraft() {
+    const ex = state.activeExam;
+    if (!ex || ex.id === "wrong-review" || state.submitted) return;
+    const answeredCount = ex.questions.filter((it) => isAnswered(it, state.answers[it.id])).length;
+    const all = loadAllDrafts();
+    const k = draftKey(state.activeGradeId, ex.id);
+    if (answeredCount === 0 && Object.keys(state.checked).length === 0) {
+      delete all[k];
+    } else {
+      all[k] = {
+        mode: state.mode,
+        qIndex: state.qIndex,
+        answers: state.answers,
+        checked: state.checked,
+        timerSeconds: state.timerSeconds,
+        answeredCount,
+        total: ex.questions.length,
+        updatedAt: Date.now()
+      };
+    }
+    try {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
+  function clearExamDraft(examId, gradeId = state.activeGradeId) {
+    if (!examId || examId === "wrong-review") return;
+    const all = loadAllDrafts();
+    delete all[draftKey(gradeId, examId)];
+    try {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
+  function clearGradeProgress(gradeId = state.activeGradeId) {
+    progress.grades[gradeId] = { bestScores: {}, wrongIds: [] };
+    saveProgress();
+    const all = loadAllDrafts();
+    const prefix = `${gradeId}::`;
+    Object.keys(all).forEach((k) => {
+      if (k.startsWith(prefix)) delete all[k];
+    });
+    try {
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(all));
+    } catch (_) {}
   }
 
   function getAllSets() {
@@ -492,23 +575,26 @@
     } catch (_) {}
   }
 
-  function startExam(exam, mode) {
+  function startExam(exam, mode, draft = null) {
     stopTimer();
     stopSpeech();
     state.screen = "exam";
-    state.mode = mode;
+    state.mode = draft?.mode || mode;
     state.activeExam = exam;
-    state.qIndex = 0;
-    state.answers = {};
-    state.checked = {};
+    state.qIndex = Math.min(draft?.qIndex || 0, Math.max(0, exam.questions.length - 1));
+    state.answers = draft?.answers ? JSON.parse(JSON.stringify(draft.answers)) : {};
+    state.checked = draft?.checked ? JSON.parse(JSON.stringify(draft.checked)) : {};
     state.submitted = false;
     state.resultFilter = "all";
     state.matchPickLeft = null;
     state.catPickItem = null;
     state.activeBlankIndex = 0;
 
-    if (mode === "mock") {
-      state.timerSeconds = (exam.durationMinutes || 30) * 60;
+    if (state.mode === "mock") {
+      state.timerSeconds =
+        typeof draft?.timerSeconds === "number" && draft.timerSeconds > 0
+          ? draft.timerSeconds
+          : (exam.durationMinutes || 30) * 60;
       state.timerHandle = setInterval(() => {
         state.timerSeconds--;
         const el = document.getElementById("timer-display");
@@ -516,6 +602,7 @@
           el.textContent = "⏱ " + formatTime(state.timerSeconds);
           if (state.timerSeconds <= 120) el.classList.add("urgent");
         }
+        if (state.timerSeconds % 5 === 0) saveCurrentDraft();
         if (state.timerSeconds <= 0) {
           stopTimer();
           submitExam();
@@ -523,8 +610,8 @@
       }, 1000);
     }
     render();
-    if (state.autoSpeak && exam.questions[0]) {
-      speakQuestion(exam.questions[0]);
+    if (state.autoSpeak && exam.questions[state.qIndex]) {
+      speakQuestion(exam.questions[state.qIndex]);
     }
   }
 
@@ -571,6 +658,7 @@
     state.checked[q.id] = true;
     const ok = gradeQuestion(q, state.answers[q.id]);
     updateWrongTracking(q, ok);
+    saveCurrentDraft();
     render();
     playFeedbackCue(ok);
   }
@@ -579,6 +667,7 @@
     stopTimer();
     stopSpeech();
     state.submitted = true;
+    clearExamDraft(state.activeExam?.id);
     const gp = getGradeProgress();
     let correctCount = 0;
     const wrongSet = new Set(gp.wrongIds);
@@ -655,7 +744,7 @@
     else renderResult();
   }
 
-  function renderTopbar(wrongCount) {
+  function renderTopbar(wrongCount, canReset) {
     const grade = getActiveGrade();
     const data = getActiveData();
     return `
@@ -680,7 +769,12 @@
           </div>
           ${
             wrongCount > 0
-              ? `<button class="btn btn-accent btn-sm" id="btn-review-wrong">Ôn ${wrongCount} câu sai</button>`
+              ? `<button type="button" class="btn btn-accent btn-sm" id="btn-review-wrong">Ôn ${wrongCount} câu sai</button>`
+              : ""
+          }
+          ${
+            canReset
+              ? `<button type="button" class="btn btn-outline btn-sm" id="btn-reset-grade" title="Xóa điểm và tiến độ của ${esc(grade.label)}">↺ Đặt lại</button>`
               : ""
           }
         </div>
@@ -698,6 +792,8 @@
     const totalQuestions = allSets.reduce((s, e) => s + e.questions.length, 0);
     const doneSets = allSets.filter((s) => gp.bestScores[s.id]).length;
     const wrongCount = gp.wrongIds.length;
+    const hasAnyDraft = allSets.some((s) => !!getExamDraft(s.id));
+    const canReset = doneSets > 0 || wrongCount > 0 || hasAnyDraft;
 
     const activeList = state.homeTab === "stages" && stagesList.length ? stagesList : examsList;
     const qNorm = normText(state.searchQuery);
@@ -714,7 +810,7 @@
     });
 
     root.innerHTML = `
-      ${renderTopbar(wrongCount)}
+      ${renderTopbar(wrongCount, canReset)}
 
       <section class="hero-banner">
         <div>
@@ -773,9 +869,13 @@
               ${filteredList
                 .map((ex) => {
                   const best = gp.bestScores[ex.id];
+                  const draft = getExamDraft(ex.id);
                   let badgeCls = "status-badge new";
                   let badgeTxt = "Mới";
-                  if (best) {
+                  if (draft && draft.answeredCount > 0) {
+                    badgeCls = "status-badge draft";
+                    badgeTxt = `Đang làm (${draft.answeredCount}/${draft.total})`;
+                  } else if (best) {
                     if (best.pct >= 90) {
                       badgeCls = "status-badge perfect";
                       badgeTxt = "★".repeat(best.stars) + " Xuất sắc";
@@ -802,7 +902,17 @@
                         <span>${ex.durationMinutes || 30} phút</span>
                       </div>
                       <button type="button" class="btn btn-primary" data-start-exam="${esc(ex.id)}">
-                        ${best ? (state.mode === "practice" ? "Luyện lại" : "Thi lại") : state.mode === "practice" ? "Bắt đầu luyện tập" : "Bắt đầu thi thử"}
+                        ${
+                          draft && draft.answeredCount > 0
+                            ? "Tiếp tục làm bài"
+                            : best
+                            ? state.mode === "practice"
+                              ? "Luyện lại"
+                              : "Thi lại"
+                            : state.mode === "practice"
+                            ? "Bắt đầu luyện tập"
+                            : "Bắt đầu thi thử"
+                        }
                       </button>
                     </article>
                   `;
@@ -864,7 +974,38 @@
     root.querySelectorAll("[data-start-exam]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ex = getAllSets().find((e) => e.id === btn.dataset.startExam);
-        if (ex) startExam(ex, state.mode);
+        if (!ex) return;
+        const draft = getExamDraft(ex.id);
+        if (draft && draft.answeredCount > 0) {
+          openConfirmModal({
+            icon: "📂",
+            title: "Tiếp tục bài đang làm dở?",
+            message: `${ex.title} đang làm dở ${draft.answeredCount}/${draft.total} câu. ${grade.learnerCall === "bé" ? "Bé" : "Em"} muốn làm tiếp hay làm lại từ đầu?`,
+            okLabel: "Tiếp tục làm",
+            cancelLabel: "Làm lại từ đầu",
+            onOk: () => startExam(ex, state.mode, draft),
+            onCancel: () => {
+              clearExamDraft(ex.id);
+              startExam(ex, state.mode);
+            }
+          });
+        } else {
+          startExam(ex, state.mode);
+        }
+      });
+    });
+
+    document.getElementById("btn-reset-grade")?.addEventListener("click", () => {
+      openConfirmModal({
+        icon: "↺",
+        title: `Đặt lại tiến độ ${grade.label}?`,
+        message: `Toàn bộ điểm sao, câu cần ôn và bài làm dở của ${grade.label} sẽ được xóa để làm lại từ đầu.`,
+        okLabel: "Đặt lại ngay",
+        cancelLabel: "Giữ nguyên",
+        onOk: () => {
+          clearGradeProgress(grade.id);
+          renderHome();
+        }
       });
     });
 
@@ -955,8 +1096,9 @@
           isChecked
             ? `
           <div class="feedback-banner ${isOk ? "ok" : "bad"}">
-            <div>${isOk ? `🎉 Chính xác! Giỏi quá ${grade.learnerCall} ơi!` : `💡 Chưa đúng rồi, ${grade.learnerCall} xem giải thích nhé:`}</div>
-            <div class="feedback-explain">${esc(q.explain || "Hãy kiểm tra kỹ lại từng chi tiết trong đề bài.")}</div>
+            <div>${isOk ? `🎉 Chính xác! Giỏi quá ${grade.learnerCall} ơi!` : `💡 Chưa đúng rồi, ${grade.learnerCall} xem đáp án đúng nhé:`}</div>
+            ${!isOk ? `<div class="correct-answer-box">${esc(formatCorrectAnswer(q))}</div>` : ""}
+            <div class="feedback-explain">${esc(q.explain || "")}</div>
           </div>`
             : ""
         }
@@ -982,7 +1124,40 @@
 
     bindCommonExamEvents(q);
     bindQuestionBodyEvents(q, isChecked);
+    saveCurrentDraft();
     if (q.type === "matching") requestAnimationFrame(drawMatchLines);
+  }
+
+  function formatCorrectAnswer(q) {
+    switch (q.type) {
+      case "mcq":
+        return "Đáp án đúng: " + q.answer.join(", ");
+      case "fill_blank":
+        return (
+          "Đáp án đúng: " +
+          q.blanks.map((b, i) => (q.blanks.length > 1 ? `Ô ${i + 1}: ${b.answer[0]}` : b.answer[0])).join("  •  ")
+        );
+      case "order":
+        return "Đáp án đúng: " + q.answer;
+      case "categorize":
+        return (
+          "Phân loại đúng: " +
+          q.groups.map((g) => `${g.label} (${g.answer.join(", ")})`).join("  |  ")
+        );
+      case "highlight":
+        return "Từ cần chọn: " + q.answerIndices.map((idx) => q.tokens[idx]).join(", ");
+      case "matching": {
+        const parts = q.left.map((l, idx) => {
+          const rObj = q.right.find((r) => r.id === q.pairs[l.id]);
+          const rLabel = rObj ? rObj.text || rObj.alt || rObj.id : q.pairs[l.id];
+          const lLabel = l.text || `Hình ${idx + 1}`;
+          return `${lLabel} → ${rLabel}`;
+        });
+        return "Nối đúng: " + parts.join("  •  ");
+      }
+      default:
+        return "";
+    }
   }
 
   function updateNavProgressOnly() {
@@ -1000,6 +1175,7 @@
     if (dot && !state.checked[q.id]) {
       dot.classList.toggle("answered", isAnswered(q, state.answers[q.id]));
     }
+    saveCurrentDraft();
   }
 
   function renderQuestionBody(q, userAns, isChecked, grade) {

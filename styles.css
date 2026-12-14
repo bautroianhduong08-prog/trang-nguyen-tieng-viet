@@ -526,6 +526,11 @@ body[data-theme="teal"] .tab-btn.active {
   color: #15803d;
 }
 
+.status-badge.draft {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
 .progress-track {
   height: 9px;
   background: #e2e8f0;
@@ -1233,9 +1238,13 @@ body[data-theme="teal"] .tab-btn.active {
   background: #fff;
   border-radius: 12px;
   padding: 9px 15px;
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   font-weight: 800;
   cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+  line-height: 1.45;
+  white-space: normal;
 }
 
 .tile-btn:hover:not(:disabled) {
@@ -1318,6 +1327,17 @@ body[data-theme="teal"] .tab-btn.active {
   margin-top: 6px;
   font-weight: 600;
   color: #334155;
+}
+
+.correct-answer-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #7f1d1d;
+  font-size: 0.96rem;
+  font-weight: 700;
 }
 
 .q-footer {
