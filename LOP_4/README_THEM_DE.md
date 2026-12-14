@@ -1,36 +1,17 @@
-# Hướng dẫn thêm đề Trạng Nguyên Tiếng Việt Lớp 4
+# Tài liệu Trạng Nguyên Tiếng Việt Lớp 4
 
-## 1. Thêm file dữ liệu đề mới
-Đặt file `.js` mới vào thư mục `LOP_4/data/` (ví dụ `de_01_05.js`), sử dụng cấu trúc:
+Thư mục này đã được nạp đầy đủ **14 Bộ Đề Thi Hương + 200 Câu Tổng Hợp (620 câu hỏi)** kèm **136 hình ảnh minh họa** cắt từ tài liệu gốc:
+- `data/data_init.js`: Khởi tạo dữ liệu Lớp 4.
+- `data/de_01_05.js`: Đề số 1 → Đề số 5.
+- `data/de_06_10.js`: Đề số 6 → Đề số 10.
+- `data/de_11_14.js`: Đề số 11 → Đề số 14.
+- `data/tong_hop_200.js`: 10 chặng ôn tổng hợp (Câu 1–200).
+- `assets/crops/`: Toàn bộ hình minh họa & đoạn văn/thơ cắt từ đề gốc.
 
-```js
-window.TNTV_DATA.exams.push(...[
-  {
-    "id": "lop4-de-1",
-    "title": "Đề số 1",
-    "subtitle": "30 câu hỏi • Vòng Thi Hương",
-    "durationMinutes": 30,
-    "questions": [
-      // Danh sách câu hỏi (mcq, fill_blank, matching, categorize, order, highlight)
-    ]
-  }
-]);
-```
+## Khi muốn bổ sung thêm đề mới (ví dụ Thi Hội, Thi Đình)
+1. Tạo file `.js` mới trong `LOP_4/data/` (ví dụ `thi_hoi_01.js`) với `window.TNTV_DATA.exams.push(...[ ... ]);` (đặt `id` câu hỏi không trùng, ví dụ `l4-hoi1-q1`).
+2. Thêm đường dẫn `"data/thi_hoi_01.js"` vào mảng `dataFiles` của khối `"lop4"` trong `data/grades.js` ở thư mục gốc.
 
-Nếu có phần **chuyên đề / tổng hợp** (hiển thị ở tab thứ 2), dùng `window.TNTV_DATA.stages.push(...[ ... ])`.
-
-> Lưu ý: Đặt `id` câu hỏi không trùng với Lớp 1 (nên đặt tiền tố `l4-`, ví dụ `l4-d1-q1`).
-
-## 2. Khai báo file trong `data/grades.js`
-Mở file `data/grades.js` ở thư mục gốc, tìm mục `"id": "lop4"` và thêm đường dẫn file vào mảng `dataFiles`:
-
-```js
-dataFiles: [
-  "data/data_init.js",
-  "data/de_01_05.js"
-]
-```
-
-## 3. Hình ảnh & Âm thanh (tuỳ chọn)
-- Hình ảnh câu hỏi đặt tại `LOP_4/assets/crops/...` và khai báo trong dữ liệu là `"img": "assets/crops/ten_anh.jpg"`.
-- Nếu tạo file đọc đề `.mp3` đặt tại `LOP_4/assets/audio/<question_id>.mp3` và bật `hasOfflineAudio: true` trong `data/grades.js`. Khi chưa có `.mp3`, web tự dùng giọng đọc tiếng Việt của trình duyệt.
+## Khi muốn bật giọng đọc cô Hoài My offline cho Lớp 4
+1. Chạy `python tao_giong_hoai_my.py --grade lop4` ở thư mục gốc để sinh file `.mp3` vào `LOP_4/assets/audio/`.
+2. Đổi `hasOfflineAudio: true` và `voiceLabel: "Hoài My"` trong `data/grades.js` (mục `lop4`).
