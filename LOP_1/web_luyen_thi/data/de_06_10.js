@@ -2801,7 +2801,7 @@ window.TNTV_DATA.exams.push(...[
           "lạc quan",
           "lạcquan"
         ],
-        "explain": "Từ ghép được từ các ô chữ là \"lạc quan\"."
+        "explain": "Từ ghép được từ các ô chữ là \"lạc quan\". (Lưu ý: tài liệu PDF gốc in nhầm thành \"cạc quan\".)"
       },
       {
         "id": "d8-q30",
@@ -3326,13 +3326,13 @@ window.TNTV_DATA.exams.push(...[
         "blanks": [
           {
             "answer": [
-              "2"
+              "3"
             ],
             "inputType": "number",
             "placeholder": "nhập số"
           }
         ],
-        "explain": "Theo đáp án, trong ô chữ có 2 từ chỉ loài hoa là: CÚC và LAN."
+        "explain": "Trong ô chữ có 3 từ chỉ loài hoa (theo hàng dọc): CÚC (cột 2), LAN (cột 3) và SEN (cột 4). (Lưu ý: tài liệu PDF gốc in đáp án là 2: cúc, lan do bỏ sót từ SEN ở cột 4.)"
       },
       {
         "id": "d9-q20",

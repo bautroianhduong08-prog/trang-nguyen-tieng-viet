@@ -2950,7 +2950,7 @@ window.TNTV_DATA.stages.push(...[
         "num": 110,
         "type": "fill_blank",
         "prompt": "Điền \"l\" hoặc \"n\" thích hợp vào chỗ trống:",
-        "template": "Sáng sớm, thung {0}ung mờ trong sương. Những ruộng {1}úa còn đẫm sương đêm.",
+        "template": "Sáng sớm, thung {0}ũng mờ trong sương. Những ruộng {1}úa còn đẫm sương đêm.",
         "blanks": [
           {
             "answer": [
@@ -2971,7 +2971,7 @@ window.TNTV_DATA.stages.push(...[
             ]
           }
         ],
-        "explain": "Các từ đúng là: thung lung (l), ruộng lúa (l)."
+        "explain": "Các từ đúng là: thung lũng (l), ruộng lúa (l) (tài liệu gốc in thiếu dấu ngã thành \"thung lung\")."
       },
       {
         "id": "th-q111",

@@ -540,7 +540,7 @@ window.TNTV_DATA.exams.push(...[
           "L3": "R2",
           "L4": "R4"
         },
-        "explain": "it → mít; ôt → cà rốt; uôt → dưa chuột; ơt → ớt."
+        "explain": "it → mít; ôt → cà rốt; uôt → dưa chuột; ơt → ớt. (Lưu ý: PDF đáp án gốc nối nhầm ôt ↔ ớt và ơt ↔ cà rốt; đã giữ theo chuẩn Tiếng Việt.)"
       },
       {
         "id": "d1-q19",
@@ -697,7 +697,6 @@ window.TNTV_DATA.exams.push(...[
             "id": "G2",
             "label": "Từ ngữ chứa tiếng có vần \"ăng\"",
             "answer": [
-              "vâng dạ",
               "chiến thắng",
               "răng cửa",
               "búp măng"
@@ -707,12 +706,13 @@ window.TNTV_DATA.exams.push(...[
             "id": "G3",
             "label": "Từ ngữ chứa tiếng có vần \"âng\"",
             "answer": [
+              "vâng dạ",
               "nâng đỡ",
               "tầng hầm"
             ]
           }
         ],
-        "explain": "ang: bậc thang, làng xóm, quả bàng; ăng: vâng dạ, chiến thắng, răng cửa, búp măng; âng: nâng đỡ, tầng hầm."
+        "explain": "ang: bậc thang, làng xóm, quả bàng; ăng: chiến thắng, răng cửa, búp măng; âng: vâng dạ, nâng đỡ, tầng hầm. (Lưu ý: PDF đáp án gốc xếp nhầm \"vâng dạ\" vào vần \"ăng\", tiếng \"vâng\" có vần \"âng\".)"
       },
       {
         "id": "d1-q24",
@@ -1341,7 +1341,7 @@ window.TNTV_DATA.exams.push(...[
             "placeholder": "nhập số"
           }
         ],
-        "explain": "Có 2 từ chỉ quả: DỪA (cột dọc) và ĐU ĐỦ (hàng ngang)."
+        "explain": "Có 2 từ chỉ quả: DỪA (hàng ngang dòng 1) và ĐU ĐỦ (hàng ngang dòng 4)."
       },
       {
         "id": "d2-q16",
@@ -3113,7 +3113,7 @@ window.TNTV_DATA.exams.push(...[
             "placeholder": "nhập vần"
           }
         ],
-        "explain": "Các tiếng \"xem\", \"ném\", \"kem\" đều có chung vần \"em\"."
+        "explain": "Các tiếng \"xem\", \"ném\", \"kem\" đều có chung vần \"em\" (tài liệu PDF gốc in nhầm đáp án thành \"en\")."
       },
       {
         "id": "d4-q12",

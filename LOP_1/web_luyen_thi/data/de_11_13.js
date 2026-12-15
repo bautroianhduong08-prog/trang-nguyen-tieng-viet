@@ -1330,7 +1330,7 @@ window.TNTV_DATA.exams.push(...[
             ]
           }
         ],
-        "explain": "Chúng em đang ăn kem rất ngon."
+        "explain": "Chúng em đang ăn kem rất ngon. (Lưu ý: tài liệu PDF gốc phần đáp án in nhầm thành \"kem\", đáp án chuẩn là \"ngon\".)"
       },
       {
         "id": "d12-q14",
@@ -1933,7 +1933,7 @@ window.TNTV_DATA.exams.push(...[
         "answer": [
           "A"
         ],
-        "explain": "Theo đáp án đề gốc là A."
+        "explain": "Lỗi đề gốc: cả 4 phương án trong tài liệu gốc đều viết đúng chính tả (theo đáp án đề gốc là A)."
       },
       {
         "id": "d13-q2",
@@ -2195,7 +2195,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 11,
         "type": "mcq",
         "prompt": "Đáp án nào chỉ gồm những vần xuất hiện trong khổ thơ sau?",
-        "passage": "Vó ngựa va lóc cóc\nXe cứ lăn bon bon\nChim chóc liệng vòng tròn\nHắt ca vang rộn rã.\n(Hải Lê)",
+        "passage": "Vó ngựa va lóc cóc\nXe cứ lăn bon bon\nChim chóc liệng vòng tròn\nHát ca vang rộn rã.\n(Hải Lê)",
         "options": [
           {
             "id": "A",
@@ -2260,7 +2260,7 @@ window.TNTV_DATA.exams.push(...[
           },
           {
             "id": "B",
-            "text": "Bé vẽ một chú ngé đang ăn có non ở trên đồi."
+            "text": "Bé vẽ một chú ngé đang ăn cỏ non ở trên đồi."
           },
           {
             "id": "C",
