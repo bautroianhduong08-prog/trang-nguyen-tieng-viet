@@ -3,8 +3,21 @@ import asyncio
 import json
 import os
 import re
+import socket
 import subprocess
+import aiohttp
 import edge_tts
+
+# Ep dung IPv4 de tranh timeout IPv6 (~15s/ket noi) tren Windows
+_orig_tcp_connector_init = aiohttp.TCPConnector.__init__
+
+
+def _ipv4_tcp_connector_init(self, *args, **kwargs):
+    kwargs.setdefault("family", socket.AF_INET)
+    return _orig_tcp_connector_init(self, *args, **kwargs)
+
+
+aiohttp.TCPConnector.__init__ = _ipv4_tcp_connector_init
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 FRAME_SEC = 0.024  # MPEG2 Layer3 24kHz 48kbps mono = 576 samples / 24000 Hz
@@ -41,6 +54,9 @@ def load_grade_questions(grade: dict):
 def clean_text(t: str) -> str:
     if not t:
         return ""
+    t = re.sub(r"</?u>", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\*\*([^*\n]+?)\*\*", r"\1", t)
+    t = re.sub(r"(^|[^*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\*)", r"\1\2", t)
     t = re.sub(r"<br\s*/?>", ", ", t, flags=re.IGNORECASE)
     t = re.sub(r"\{(\d+)\}", " chỗ trống ", t)
     t = re.sub(r"\[\.\.\.\]", " chỗ trống ", t)
@@ -104,15 +120,24 @@ async def synth_batch(out_dir: str, batch: list, stats: dict):
     parts = []
     markers = []
     for idx, (_, txt) in enumerate(batch):
+        clean = txt.strip()
+        if clean and clean[-1] not in ".!?…":
+            clean += "."
         marker = f"Ngắt đoạn số {idx + 1}!"
-        parts.append(txt)
+        parts.append(clean)
         parts.append(marker)
         markers.append(marker)
     full_text = " ".join(parts)
 
-    for attempt in range(5):
+    for attempt in range(3):
         try:
-            comm = edge_tts.Communicate(full_text, "vi-VN-HoaiMyNeural", rate="-8%")
+            comm = edge_tts.Communicate(
+                full_text,
+                "vi-VN-HoaiMyNeural",
+                rate="-8%",
+                boundary="SentenceBoundary",
+                max_retries=0,
+            )
             buf = bytearray()
             bounds = []
 
@@ -123,7 +148,7 @@ async def synth_batch(out_dir: str, batch: list, stats: dict):
                     elif ch["type"] == "SentenceBoundary":
                         bounds.append(ch)
 
-            await asyncio.wait_for(_collect(), timeout=60.0)
+            await asyncio.wait_for(_collect(), timeout=55.0)
             frames = parse_mp3_frames(bytes(buf))
             if not frames:
                 raise RuntimeError("No MP3 frames")
@@ -166,43 +191,54 @@ async def synth_batch(out_dir: str, batch: list, stats: dict):
 
             total_done = stats["done"] + stats["skipped"]
             print(f"  Tien do: {total_done}/{stats['total']} (moi: {stats['done']})", flush=True)
-            await asyncio.sleep(1.0)
+            await asyncio.sleep(1.5)
             return True
         except Exception as e:
-            if attempt == 4:
+            if attempt == 2:
                 print(f"  Batch loi ({len(batch)} file): {type(e).__name__}: {e}", flush=True)
                 return False
-            await asyncio.sleep(2.0 * (attempt + 1))
+            wait_s = (8.0 + 6.0 * attempt) if "ConnectionClosed" in type(e).__name__ else (3.0 * (attempt + 1))
+            await asyncio.sleep(wait_s)
 
 
-async def synth_single(out_dir: str, name: str, text: str, stats: dict):
+async def synth_single(out_dir: str, name: str, text: str, stats: dict, sem: asyncio.Semaphore | None = None):
     out_path = os.path.join(out_dir, name)
     tmp_path = out_path + ".tmp"
-    for attempt in range(4):
-        try:
-            comm = edge_tts.Communicate(text, "vi-VN-HoaiMyNeural", rate="-8%")
-            await asyncio.wait_for(comm.save(tmp_path), timeout=25.0)
-            if os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 500:
-                os.replace(tmp_path, out_path)
-                stats["done"] += 1
-                total_done = stats["done"] + stats["skipped"]
-                print(f"  Tien do (le): {total_done}/{stats['total']} (moi: {stats['done']})", flush=True)
-                await asyncio.sleep(0.8)
-                return
-            raise RuntimeError("Empty audio file")
-        except Exception as e:
-            if os.path.exists(tmp_path):
-                try:
-                    os.remove(tmp_path)
-                except OSError:
-                    pass
-            if attempt == 3:
-                stats["failed"].append((name, f"{type(e).__name__}: {e}"))
-            else:
-                await asyncio.sleep(2.0 * (attempt + 1))
+
+    async def _run():
+        for attempt in range(4):
+            try:
+                comm = edge_tts.Communicate(text, "vi-VN-HoaiMyNeural", rate="-8%", max_retries=0)
+                await asyncio.wait_for(comm.save(tmp_path), timeout=55.0)
+                if os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 500:
+                    os.replace(tmp_path, out_path)
+                    stats["done"] += 1
+                    total_done = stats["done"] + stats["skipped"]
+                    if stats["done"] % 5 == 0 or total_done == stats["total"]:
+                        print(f"  Tien do: {total_done}/{stats['total']} (moi: {stats['done']})", flush=True)
+                    await asyncio.sleep(1.5)
+                    return
+                raise RuntimeError("Empty audio file")
+            except Exception as e:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.remove(tmp_path)
+                    except OSError:
+                        pass
+                if attempt == 3:
+                    stats["failed"].append((name, f"{type(e).__name__}: {e}"))
+                else:
+                    wait_s = (8.0 + 6.0 * attempt) if "ConnectionClosed" in type(e).__name__ else (3.0 * (attempt + 1))
+                    await asyncio.sleep(wait_s)
+
+    if sem is not None:
+        async with sem:
+            await _run()
+    else:
+        await _run()
 
 
-async def process_grade(grade: dict, batch_size: int):
+async def process_grade(grade: dict, batch_size: int, concurrency: int = 5):
     base_dir = os.path.join(ROOT_DIR, grade["basePath"].replace("/", os.sep))
     out_dir = os.path.join(base_dir, "assets", "audio")
     os.makedirs(out_dir, exist_ok=True)
@@ -236,17 +272,44 @@ async def process_grade(grade: dict, batch_size: int):
             pending.append((name, txt))
 
     stats = {"done": 0, "skipped": skipped, "failed": [], "total": len(all_specs)}
-    print(f"[{grade['id']}] Tong={len(all_specs)}, da co={skipped}, can tao={len(pending)}", flush=True)
+    print(f"[{grade['id']}] Tong={len(all_specs)}, da co={skipped}, can tao={len(pending)} (concurrency={concurrency}, batch={batch_size})", flush=True)
 
-    for i in range(0, len(pending), batch_size):
-        chunk = pending[i : i + batch_size]
-        if len(chunk) == 1:
-            await synth_single(out_dir, chunk[0][0], chunk[0][1], stats)
+    sem = asyncio.Semaphore(max(1, concurrency))
+    for round_idx in range(3):
+        remaining = [
+            (name, txt)
+            for name, txt in pending
+            if not (os.path.exists(os.path.join(out_dir, name)) and os.path.getsize(os.path.join(out_dir, name)) > 500)
+        ]
+        if not remaining:
+            break
+        if round_idx > 0:
+            stats["failed"].clear()
+            print(f"[{grade['id']}] Luot bo sung {round_idx + 1}: con {len(remaining)} file, nghi 20s...", flush=True)
+            await asyncio.sleep(20.0)
+
+        remaining.sort(key=lambda x: len(x[1].encode("utf-8")))
+        if batch_size <= 1:
+            await asyncio.gather(*(synth_single(out_dir, name, txt, stats, sem) for name, txt in remaining))
         else:
-            ok = await synth_batch(out_dir, chunk, stats)
-            if not ok:
-                for name, txt in chunk:
-                    await synth_single(out_dir, name, txt, stats)
+            i = 0
+            while i < len(remaining):
+                chunk = []
+                byte_len = 0
+                while i < len(remaining) and len(chunk) < batch_size:
+                    item = remaining[i]
+                    add_bytes = len(item[1].encode("utf-8")) + 24
+                    if chunk and byte_len + add_bytes > 500:
+                        break
+                    chunk.append(item)
+                    byte_len += add_bytes
+                    i += 1
+                if len(chunk) == 1:
+                    await synth_single(out_dir, chunk[0][0], chunk[0][1], stats, sem)
+                else:
+                    ok = await synth_batch(out_dir, chunk, stats)
+                    if not ok:
+                        await asyncio.gather(*(synth_single(out_dir, name, txt, stats, sem) for name, txt in chunk))
 
     print(
         f"[{grade['id']}] Ket qua: co san={stats['skipped']}, tao moi={stats['done']}, loi={len(stats['failed'])}",
@@ -260,13 +323,14 @@ async def process_grade(grade: dict, batch_size: int):
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--grade", default="lop1", help="lop1, lop4, or all")
-    parser.add_argument("--batch-size", type=int, default=12)
+    parser.add_argument("--batch-size", type=int, default=5)
+    parser.add_argument("--concurrency", type=int, default=1)
     args = parser.parse_args()
 
     grades = load_grades()
     targets = [g for g in grades if args.grade == "all" or g["id"] == args.grade]
     for g in targets:
-        await process_grade(g, args.batch_size)
+        await process_grade(g, args.batch_size, args.concurrency)
 
 
 if __name__ == "__main__":
