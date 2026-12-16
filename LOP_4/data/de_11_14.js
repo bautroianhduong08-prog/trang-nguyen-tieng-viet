@@ -630,13 +630,12 @@ window.TNTV_DATA.exams.push(...[
           "t",
           "n",
           "g",
-          "t",
           "r",
           "ô",
           "i"
         ],
         "answer": "môi trường",
-        "explain": "Các chữ cái sắp xếp lại thành từ 'môi trường'."
+        "explain": "Các chữ cái sắp xếp lại thành từ 'môi trường' (đã bỏ 1 chữ 't' in thừa trong tài liệu gốc)."
       },
       {
         "id": "l4-d11-q24",

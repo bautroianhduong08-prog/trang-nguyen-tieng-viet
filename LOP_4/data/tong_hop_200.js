@@ -5042,13 +5042,13 @@ window.TNTV_DATA.stages.push(...[
           },
           {
             "id": "D",
-            "text": "Câu thơ trên có 3 danh từ."
+            "text": "Câu thơ trên có 4 danh từ."
           }
         ],
         "answer": [
           "B"
         ],
-        "explain": "Câu thơ có 2 danh từ là 'Làng quê' và 'lúa' ('gặt' là động từ).",
+        "explain": "Câu thơ có 2 danh từ là 'Làng quê' và 'lúa' ('gặt' là động từ). (Đã chỉnh phương án D thành '4 danh từ' do tài liệu gốc in trùng '3 danh từ' với C).",
         "img": "assets/crops/l4_th_q157.jpg"
       },
       {

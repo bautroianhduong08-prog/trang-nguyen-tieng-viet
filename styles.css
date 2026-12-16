@@ -758,7 +758,7 @@ body[data-theme="teal"] .tab-btn.active {
 
 .q-subprompt {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #1e293b;
   background: var(--surface-soft);
   border-left: 5px solid var(--primary);
@@ -775,24 +775,29 @@ body[data-theme="teal"] .tab-btn.active {
   padding: 16px 20px;
   margin: 12px 0 18px;
   white-space: pre-line;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.75;
 }
 
+.q-prompt strong,
 .q-passage strong,
 .q-subprompt strong,
 .fill-sentence strong,
 .mcq-option strong,
-.match-item strong {
+.match-item strong,
+.feedback-explain strong,
+.correct-answer-box strong {
   font-weight: 900;
-  color: #0f172a;
+  color: #0b1324;
 }
 
 .q-passage em,
 .q-prompt em,
 .q-subprompt em,
 .fill-sentence em,
-.mcq-option em {
+.mcq-option em,
+.match-item em,
+.feedback-explain em {
   font-style: italic;
 }
 
@@ -915,7 +920,7 @@ body[data-theme="teal"] .tab-btn.active {
 /* Fill Blank */
 .fill-sentence {
   font-size: 1.24rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 2.2;
   white-space: pre-line;
   background: #f8fafc;

@@ -3120,7 +3120,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 12,
         "type": "fill_blank",
         "prompt": "Điền \"r/d\" hoặc \"gi\" thích hợp vào chỗ trống trong khổ thơ sau:",
-        "template": "Cơn {0}ó mùa ghé thăm<br>Đêm về rét căm căm<br>Gà mẹ lo con rét<br>Bèn nằm ấp ổ {1}ơm.<br>(Như Mai)",
+        "template": "Cơn {0}ó mùa ghé thăm\nĐêm về rét căm căm\nGà mẹ lo con rét\nBèn nằm ấp ổ {1}ơm.\n(Như Mai)",
         "blanks": [
           {
             "answer": [
@@ -3150,7 +3150,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 13,
         "type": "fill_blank",
         "prompt": "Điền \"l\" hoặc \"n\" thích hợp vào chỗ trống trong khổ thơ sau:",
-        "template": "Quả {0}a vừa mở mắt<br>Bé đã cầm {1}ên ăn<br>Mẹ dặn dò, nhắc nhở:<br>- Con nhớ bỏ vỏ, hạt<br>Cắt nhỏ sẽ dễ ăn!<br>(Như Mai)",
+        "template": "Quả {0}a vừa mở mắt\nBé đã cầm {1}ên ăn\nMẹ dặn dò, nhắc nhở:\n- Con nhớ bỏ vỏ, hạt\nCắt nhỏ sẽ dễ ăn!\n(Như Mai)",
         "blanks": [
           {
             "answer": [
@@ -4083,7 +4083,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 12,
         "type": "fill_blank",
         "prompt": "Điền \"l\" hoặc \"n\" thích hợp vào chỗ trống trong khổ thơ sau:",
-        "template": "Gió hát vi vu<br>Mùa thu đã đến<br>Trên tán {0}á vàng<br>Trên {1}àng, trên phố.<br>(Như Mai)",
+        "template": "Gió hát vi vu\nMùa thu đã đến\nTrên tán {0}á vàng\nTrên {1}àng, trên phố.\n(Như Mai)",
         "blanks": [
           {
             "answer": [
@@ -4111,7 +4111,7 @@ window.TNTV_DATA.exams.push(...[
         "num": 13,
         "type": "fill_blank",
         "prompt": "Điền \"l\" hoặc \"n\" thích hợp vào chỗ trống trong khổ thơ sau:",
-        "template": "Bé quàng khăn {0}en<br>Bà tấm tắc khen:<br>- Khăn quàng đẹp quá!<br>Bé {1}à ấm nhất.<br>(Như Mai)",
+        "template": "Bé quàng khăn {0}en\nBà tấm tắc khen:\n- Khăn quàng đẹp quá!\nBé {1}à ấm nhất.\n(Như Mai)",
         "blanks": [
           {
             "answer": [

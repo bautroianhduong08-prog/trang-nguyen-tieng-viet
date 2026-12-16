@@ -4941,7 +4941,7 @@ window.TNTV_DATA.stages.push(...[
         "num": 180,
         "type": "fill_blank",
         "prompt": "Chọn tiếng thích hợp trong ngoặc điền vào các chỗ trống:",
-        "template": "1. Mùa đông về, lũ gà rét {0}.<br>2. Con {1} bò trên mặt đất bà vừa cuốc.",
+        "template": "1. Mùa đông về, lũ gà rét {0}.\n2. Con {1} bò trên mặt đất bà vừa cuốc.",
         "blanks": [
           {
             "answer": [
