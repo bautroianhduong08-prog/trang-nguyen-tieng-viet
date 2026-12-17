@@ -6111,8 +6111,7 @@ window.TNTV_DATA.stages.push(...[
         "num": 188,
         "type": "mcq",
         "prompt": "Đặt câu cho bộ phận in đậm trong câu dưới đây:",
-        "subprompt": "(Bộ phận cần đặt câu hỏi: Mùa thu)",
-        "passage": "Mùa thu, bầu trời xanh cao lồng lộng, không một gợn mây.",
+        "passage": "**Mùa thu**, bầu trời xanh cao lồng lộng, không một gợn mây.",
         "options": [
           {
             "id": "A",
